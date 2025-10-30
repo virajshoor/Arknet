@@ -1,64 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Arknet - Coming Soon</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f8f8f8;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            text-align: center;
-        }
-
-        .container {
-            max-width: 600px;
-            padding: 40px;
-            background-color: #ffffff;
-            border-radius: 8px;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-        }
-
-        h1 {
-            color: #333;
-            font-size: 2.5em;
-            margin-bottom: 20px;
-        }
-
-        p {
-            color: #555;
-            font-size: 1.2em;
-            margin-bottom: 15px;
-        }
-
-        /* Optional: Add a button style for a call-to-action */
-        .cta-button {
-            display: inline-block;
-            padding: 10px 20px;
-            font-size: 1em;
-            text-decoration: none;
-            background-color: #3498db;
-            color: #fff;
-            border-radius: 5px;
-            transition: background-color 0.3s ease;
-        }
-
-        .cta-button:hover {
-            background-color: #2980b9;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arknet Browser</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
-    <meta>Arknet.app, Arknet</meta>
 <body>
-    <div class="container">
-        <h1>The Arknet</h1>
-        <p>🚀 Exciting news! We're working on an airdrop alternative for Windows, Mac, iOS, and Android. Stay tuned for updates!</p>
+  <!-- Custom Title Bar -->
+  <div class="titlebar">
+    <div class="titlebar-drag-region"></div>
+    <div class="titlebar-controls">
+      <button class="titlebar-button close" id="close-btn">
+        <svg width="10" height="10" viewBox="0 0 10 10">
+          <path d="M 0 0 L 10 10 M 10 0 L 0 10" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </button>
+      <button class="titlebar-button minimize" id="minimize-btn">
+        <svg width="10" height="10" viewBox="0 0 10 10">
+          <path d="M 0 5 L 10 5" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </button>
+      <button class="titlebar-button maximize" id="maximize-btn">
+        <svg width="10" height="10" viewBox="0 0 10 10">
+          <rect x="1" y="1" width="8" height="8" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        </svg>
+      </button>
     </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <div class="navbar">
+    <div class="nav-controls">
+      <button class="nav-button" id="back-btn" title="Go Back">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M10 14L4 8l6-6v12z"/>
+        </svg>
+      </button>
+      <button class="nav-button" id="forward-btn" title="Go Forward">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M6 2l6 6-6 6V2z"/>
+        </svg>
+      </button>
+      <button class="nav-button" id="reload-btn" title="Reload">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M13.65 2.35A7.95 7.95 0 0 0 8 0C3.58 0 0 3.58 0 8s3.58 8 8 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L9 7h7V0l-2.35 2.35z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="url-bar-container">
+      <div class="url-bar">
+        <svg class="lock-icon" width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+          <path d="M11 5h-1V3.5C10 1.57 8.43 0 6.5 0S3 1.57 3 3.5V5H2c-.55 0-1 .45-1 1v7c0 .55.45 1 1 1h9c.55 0 1-.45 1-1V6c0-.55-.45-1-1-1zM4 3.5C4 2.12 5.12 1 6.5 1S9 2.12 9 3.5V5H4V3.5z"/>
+        </svg>
+        <input type="text" id="url-input" placeholder="Enter URL or search...">
+        <button class="go-button" id="go-btn">Go</button>
+      </div>
+    </div>
+
+    <button class="sidebar-toggle" id="sidebar-toggle" title="Toggle Claude Sidebar">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+        <rect x="2" y="2" width="6" height="16" rx="1"/>
+        <rect x="10" y="2" width="8" height="16" rx="1"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Main Content Area -->
+  <div class="main-container">
+    <!-- Browser View -->
+    <div class="browser-container" id="browser-container">
+      <webview id="browser-view" src="https://www.google.com" allowpopups></webview>
+    </div>
+
+    <!-- Sidebar with Claude.ai -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h3>Claude AI</h3>
+        <button class="sidebar-close" id="sidebar-close-btn">
+          <svg width="14" height="14" viewBox="0 0 14 14">
+            <path d="M 2 2 L 12 12 M 12 2 L 2 12" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </button>
+      </div>
+      <webview id="claude-view" src="https://claude.ai" allowpopups></webview>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
 </body>
 </html>
